@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* promptedit.com palette */
+    --color-page: #171717;
+    --color-sunken: #141414;
+    --color-raised: #1f1f1f;
+    --color-raised-2: #262626;
+    --color-accent: #9ae600;
+    --color-accent-hover: #aef22e;
+    --color-on-accent: #262626;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+    }
+    body {
+        @apply bg-page font-sans text-white antialiased;
+    }
+    h1,
+    h2,
+    h3 {
+        @apply font-display tracking-tight;
+    }
+    /* Native <select> popups: keep options readable on dark. */
+    option {
+        background-color: var(--color-raised);
+        color: #fff;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-3xl border border-white/10 bg-white/4;
+    }
+    .label {
+        @apply text-sm font-semibold text-white;
+    }
+    .input {
+        @apply mt-1.5 block min-h-11 w-full rounded-xl border border-white/15 bg-raised px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 transition-colors duration-150 hover:border-white/25 focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none;
+    }
+    /* The native select arrow can't be padded, so draw our own chevron inset from the edge. */
+    select.input {
+        @apply cursor-pointer appearance-none bg-[length:1rem] bg-[position:right_1rem_center] bg-no-repeat pr-10;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-opacity='.62' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .btn {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-black/10 bg-accent px-5 py-2.5 text-sm font-bold text-on-accent transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-accent;
+    }
+    .btn-secondary {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/25 bg-raised-2 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    }
+    .link {
+        @apply cursor-pointer rounded font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    }
+}
